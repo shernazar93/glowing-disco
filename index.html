@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const obj1 = {
+            name: "Asad",
+            greet: function() {
+                return "Salom, men " + this.name;
+            }
+        };
+
+        const obj2 = {
+            name: "rahul"
+        };
+
+        // Funksiyani ikkinchi obyektga bog'lash
+        obj2.greet = obj1.greet.bind(obj1);
+
+        console.log(obj2.greet());
+
+
+        // call() metodini ishlatib funksiyani boshqa obyektga qo'llash
+        console.log(obj1.greet.call(obj2));
+
+
+        // Funksiyaga parametr berilgan holda call() va apply() ishlating
+        const greetWithAge = function(age, city) {
+            return "Salom, men " + this.name + ", " + age + " yoshda, " + city + "da yashayman";
+        };
+
+        console.log(greetWithAge.call(obj1, 25, "Uzbekistan"));
+        console.log(greetWithAge.apply(obj2, [30, "Hindiston"]));
+
+
+        // Har xil chuqurlikdagi massivni flat() bilan tekislash
+        const nestedArray = [1, [2, 3], [4, [5, 6]], [[7, 8], 9]];
+        console.log(nestedArray.flat()); // 1 level
+        console.log(nestedArray.flat(2)); // 2 levels
+        console.log(nestedArray.flat(Infinity)); // Barcha levels
+
+        const deeply3Nested = [1, [2, [3, [4, 5]]]];
+        console.log(deeply3Nested.flat(2)); // [1, 2, 3, [4, 5]]
+    </script>
+</body>
+</html>
